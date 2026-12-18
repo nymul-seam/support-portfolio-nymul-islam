@@ -16,7 +16,7 @@
         if (welcome.classList.contains('done')) return;
         cancelAnimationFrame(raf); line.style.clipPath = 'none';
         welcome.classList.add('done'); document.body.style.overflow = '';
-        setTimeout(() => welcome.remove(), 1200);
+        setTimeout(() => welcome.remove(), 2200);
       };
       // reveal the value line just behind the front wheel as the wheelchair passes
       const sync = () => {
@@ -26,8 +26,8 @@
         raf = requestAnimationFrame(sync);
       };
       raf = requestAnimationFrame(sync);
-      walker.addEventListener('animationend', e => { if (e.animationName === 'cross') setTimeout(close, 1100); });
-      setTimeout(close, 14000);
+      walker.addEventListener('animationend', e => { if (e.animationName === 'cross') setTimeout(close, 2000); });
+      setTimeout(close, 22000);
       welcome.addEventListener('click', close);
     }
   }
@@ -84,13 +84,13 @@
     const t0 = performance.now(); a.volume = .8;
     const label = b.querySelector('span');
     const setOn = on => { b.classList.toggle('on', on); b.classList.remove('ask'); label.textContent = on ? 'Sound off' : 'Sound on'; b.setAttribute('aria-label', on ? 'Mute sound' : 'Play sound'); };
-    const start = () => { try { a.currentTime = Math.min(12, (performance.now() - t0) / 1000); } catch (e) {} return a.play(); };
+    const start = () => { try { a.currentTime = Math.min(18, (performance.now() - t0) / 1000); } catch (e) {} return a.play(); };
     start().then(() => setOn(true)).catch(() => b.classList.add('ask'));
     b.addEventListener('click', e => { e.stopPropagation(); if (a.paused || a.muted) { a.muted = false; start().then(() => setOn(true)).catch(() => {}); } else { a.muted = true; setOn(false); } });
     new MutationObserver(() => {
       if (!w.classList.contains('done')) return;
       const v0 = a.volume, s = performance.now();
-      const fade = () => { const k = Math.min(1, (performance.now() - s) / 1200); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(fade); else a.pause(); };
+      const fade = () => { const k = Math.min(1, (performance.now() - s) / 1800); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(fade); else a.pause(); };
       fade();
     }).observe(w, { attributes: true, attributeFilter: ['class'] });
   }
