@@ -68,3 +68,30 @@
 
   const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 }
+
+
+// Premium: scroll progress line
+{
+  const bar = document.createElement('span'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0); };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
+
+// Intro sound: plays if the browser allows, otherwise waits for a tap on "Sound on"
+{
+  const w = document.getElementById('welcome'), a = document.getElementById('introSound'), b = document.getElementById('soundBtn');
+  if (w && a && b) {
+    const t0 = performance.now(); a.volume = .8;
+    const label = b.querySelector('span');
+    const setOn = on => { b.classList.toggle('on', on); b.classList.remove('ask'); label.textContent = on ? 'Sound off' : 'Sound on'; b.setAttribute('aria-label', on ? 'Mute sound' : 'Play sound'); };
+    const start = () => { try { a.currentTime = Math.min(12, (performance.now() - t0) / 1000); } catch (e) {} return a.play(); };
+    start().then(() => setOn(true)).catch(() => b.classList.add('ask'));
+    b.addEventListener('click', e => { e.stopPropagation(); if (a.paused || a.muted) { a.muted = false; start().then(() => setOn(true)).catch(() => {}); } else { a.muted = true; setOn(false); } });
+    new MutationObserver(() => {
+      if (!w.classList.contains('done')) return;
+      const v0 = a.volume, s = performance.now();
+      const fade = () => { const k = Math.min(1, (performance.now() - s) / 1200); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(fade); else a.pause(); };
+      fade();
+    }).observe(w, { attributes: true, attributeFilter: ['class'] });
+  }
+}
