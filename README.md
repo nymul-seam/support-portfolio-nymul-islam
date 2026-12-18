@@ -9,7 +9,7 @@ Cert III qualified, NDIS-screened support worker in aged care and disability, cu
 ## Inside the portfolio
 - **Home:** who I am, how I can help and my current checks
 - **About:** my story, values and core skills
-- **Experience:** Hireup, St Vincent’s Aged Care, Woolworths and the Australian Red Cross
+- **Experience:** Hireup, Assure Ability, Woolworths and the Australian Red Cross
 - **My approach:** a day of care, and how I respond when things don’t go to plan
 - **Credentials:** screening checks, licences and training
 - **Contact:** email, LinkedIn and availability
