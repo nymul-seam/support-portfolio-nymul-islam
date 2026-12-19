@@ -620,3 +620,46 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 @media (max-width:700px){ .cta .wrap,.next a{min-height:250px} }
 /* Intro: logo only (scene 1), no exit fade so the lift reveals the site */
 .welcome .scene1{animation:none}
+
+/* Contact picture: blended into the page (no hard edges) */
+.contact-grid .pic{border-radius:0; overflow:visible; position:relative; isolation:isolate}
+.contact-grid .pic img{border-radius:0; filter:sepia(.16) saturate(1.02) brightness(1.05) contrast(.97);
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 52%,transparent 100%); mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 52%,transparent 100%)}
+.contact-grid .pic::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(70% 60% at 50% 45%,transparent 55%,rgba(251,248,243,.35) 100%)}
+
+/* My approach: animated step progress through the day */
+.day{--prog:0}
+.day::before,.day::after{content:""; position:absolute; top:26px; bottom:26px; left:158px; width:3px; margin-left:-1.5px; border-radius:3px}
+.day::before{background:var(--line)}
+.day::after{background:linear-gradient(180deg,var(--sun),#C9A24D 50%,var(--navy)); transform-origin:top; transform:scaleY(var(--prog)); transition:transform .25s linear; box-shadow:0 0 12px rgba(226,169,63,.45)}
+.moment .node::before{display:none}
+.moment .node span{z-index:2; transition:background .7s var(--slow),border-color .7s var(--slow),color .7s var(--slow),transform .7s var(--slow),box-shadow .7s var(--slow)}
+.moment.lit .node span{transform:scale(1.08); box-shadow:0 0 0 6px rgba(226,169,63,.18),0 10px 22px -10px rgba(20,40,75,.6); animation:nodepop .9s var(--slow)}
+@keyframes nodepop{0%{transform:scale(.8)}55%{transform:scale(1.18)}100%{transform:scale(1.08)}}
+.moment .time{transition:color .7s var(--slow),opacity .7s var(--slow); opacity:.45}
+.moment.lit .time{opacity:1; color:var(--terra)}
+.js .moment .body.reveal{transform:translateX(28px); transition:opacity 1.1s var(--slow),transform 1.1s var(--slow),box-shadow .55s ease}
+.js .moment.lit .body.reveal{opacity:1; transform:none}
+.moment.lit .body{border-color:#E2D3B6}
+.dayprog{position:sticky; top:86px; z-index:5; display:flex; align-items:center; gap:12px; width:max-content; margin:0 0 28px auto; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.85); border:1px solid var(--line); box-shadow:0 10px 24px -16px rgba(20,40,75,.35); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font-size:.86rem; font-weight:600; color:var(--ink)}
+.dayprog .bar{width:120px; height:6px; border-radius:6px; background:var(--line); overflow:hidden}
+.dayprog .bar i{display:block; height:100%; width:calc(var(--prog,0) * 100%); background:linear-gradient(90deg,var(--sun),var(--navy)); transition:width .25s linear}
+@media (max-width:700px){
+  .day::before,.day::after{left:22px}
+  .dayprog{top:78px; margin-right:0}
+  .dayprog .bar{width:84px}
+}
+@media (prefers-reduced-motion: reduce){ .js .moment .body.reveal{transform:none; opacity:1} .moment .time{opacity:1} }
+@media (max-width:700px){ .js .moment .body.reveal{transform:translateY(18px)} .js .moment.lit .body.reveal{transform:none} }
+
+/* Step pill floats at the bottom centre while the timeline is on screen */
+.dayprog{position:fixed; top:auto; bottom:22px; left:50%; margin:0; transform:translate(-50%,24px); opacity:0; pointer-events:none; z-index:45; transition:opacity .6s var(--slow),transform .6s var(--slow)}
+.dayprog.show{opacity:1; transform:translate(-50%,0)}
+@media (max-width:700px){ .dayprog{top:auto; bottom:16px} }
+/* Contact picture: softer, wider fade on every edge */
+.contact-grid .pic img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 20%,#000 80%,transparent 100%); -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 20%,#000 80%,transparent 100%); mask-composite:intersect}
+.contact-grid .pic::after{display:none}
+/* Hero secondary button: arrow chip like the primary, warm colours */
+.btn.second svg.i{width:28px; height:28px; padding:6px; margin-right:-12px; border-radius:50%; background:#EFE3CC; color:var(--terra); transition:background .45s ease,color .45s ease,transform .45s ease}
+.btn.second:hover svg.i{background:var(--sun); color:var(--navy); transform:translateX(4px)}

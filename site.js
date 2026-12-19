@@ -40,12 +40,6 @@
   }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
   items.forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .95) el.classList.add('seen'); else revealer.observe(el); });
 
-  // Day of care: light each moment as it reaches the middle of the screen
-  const moments = document.querySelectorAll('.moment');
-  if (moments.length) {
-    const lighter = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('lit'); }), { rootMargin: '0px 0px -45% 0px' });
-    moments.forEach(m => lighter.observe(m));
-  }
 
   // Email chooser
   const mailBtn = document.getElementById('mailBtn'), mailMenu = document.getElementById('mailMenu');
@@ -66,3 +60,23 @@
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 }
 
+
+
+// My approach: step progress along the day timeline
+{
+  const day = document.querySelector('.day'), pill = document.querySelector('.dayprog');
+  if (day) {
+    const steps = [...day.querySelectorAll('.moment')], cur = pill && pill.querySelector('.cur');
+    const upd = () => {
+      const r = day.getBoundingClientRect(), mid = innerHeight * .55;
+      const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+      day.style.setProperty('--prog', p.toFixed(3));
+      if (pill) pill.style.setProperty('--prog', p.toFixed(3));
+      let n = 0;
+      steps.forEach((s, i) => { const t = s.getBoundingClientRect().top; if (t < mid) { s.classList.add('lit'); n = i + 1; } else s.classList.remove('lit'); });
+      if (cur) cur.textContent = Math.max(1, n);
+      if (pill) pill.classList.toggle('show', r.top < innerHeight * .6 && r.bottom > innerHeight * .4);
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+}
