@@ -600,3 +600,12 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .next small{text-transform:uppercase; letter-spacing:.16em; font-size:.8rem; font-weight:600; color:var(--terra)}
 .cta .wrap,.next a{min-height:244px}
 @media (max-width:700px){ .cta .wrap,.next a{min-height:316px} .next a > span:first-child{width:auto} }
+
+/* Smaller, consistent closing cards on every page */
+.cta .wrap,.next a{min-height:188px; padding:clamp(22px,3vw,32px) clamp(22px,3.5vw,40px); border-radius:24px; gap:10px 20px}
+.cta h2{font-size:clamp(1.3rem,2.2vw,1.65rem)}
+.cta p{font-size:.95rem}
+.next b{font-size:clamp(1.3rem,2.2vw,1.65rem)}
+.next small{font-size:.74rem}
+.btn.gold,.next .arrow{min-height:44px; min-width:160px; padding:0 20px; font-size:.92rem}
+@media (max-width:700px){ .cta .wrap,.next a{min-height:250px} }
