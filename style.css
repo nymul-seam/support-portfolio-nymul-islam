@@ -572,3 +572,12 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .btn.call:hover svg.i{transform:rotate(-12deg) scale(1.1)}
 .cta + footer.ftp{margin-top:24px}
 @media (max-width:520px){ .cta-btns{width:100%} .cta-btns .btn{flex:1 1 100%} }
+
+/* Next button: same size as the CTA "Get in touch", navy instead of gold */
+.btn.gold{min-width:190px}
+.next .arrow{width:auto; height:auto; min-height:52px; min-width:190px; padding:0 24px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:10px; font-size:.98rem; font-weight:600;
+  background:linear-gradient(180deg,#1C3563,#14284B); border:0; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 24px -14px rgba(20,40,75,.7)}
+.next .arrow svg.i{font-size:1.1rem; transition:transform .45s ease}
+.next a:hover .arrow{background:linear-gradient(180deg,#1C3563,#14284B); border:0; color:var(--sun); transform:translateY(-2px)}
+.next a:hover .arrow svg.i{transform:translateX(4px)}
+@media (max-width:520px){ .next a{flex-wrap:wrap; row-gap:16px} }
