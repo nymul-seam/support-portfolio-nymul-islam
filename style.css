@@ -492,8 +492,8 @@ body::before{content:""; position:fixed; inset:0; z-index:60; pointer-events:non
 .btn.primary:hover{background:linear-gradient(180deg,#1C3563,#14284B); transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 30px -14px rgba(20,40,75,.75),0 0 0 2px rgba(226,169,63,.5)}
 .btn.primary svg.i{width:28px; height:28px; padding:6px; margin-right:-12px; border-radius:50%; background:rgba(255,255,255,.14); transition:background .45s ease,color .45s ease,transform .45s ease}
 .btn.primary:hover svg.i{background:var(--sun); color:var(--navy); transform:translateX(4px)}
-.btn:not(.primary):not(.light){background:rgba(255,255,255,.7); border-color:#CDBFA8}
-.btn:not(.primary):not(.light):hover{background:var(--navy); border-color:var(--navy); color:#fff}
+.btn:not(.primary):not(.light):not(.gold):not(.call){background:rgba(255,255,255,.7); border-color:#CDBFA8}
+.btn:not(.primary):not(.light):not(.gold):not(.call):hover{background:var(--navy); border-color:var(--navy); color:#fff}
 .btn:active{transform:scale(.97)}
 .btn::after{transition:transform .9s var(--slow)}
 .prose a,.intro a,.details a{text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat; transition:background-size .6s ease}
@@ -553,3 +553,26 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 }
 .site-foot.ftp a.soc{color:var(--ink)}
 .site-foot.ftp a.soc:hover{color:#fff}
+
+/* Portrait: transparent pencil drawing on a warm glow, no white box */
+.portrait img{mix-blend-mode:normal; -webkit-mask-image:radial-gradient(ellipse 72% 74% at 50% 46%,#000 66%,transparent 100%); mask-image:radial-gradient(ellipse 72% 74% at 50% 46%,#000 66%,transparent 100%)}
+.portrait::before{inset:8% 6% 2%; background:radial-gradient(closest-side,rgba(226,169,63,.16),rgba(244,238,228,.6) 55%,transparent)}
+
+/* Matching action buttons: CTA (gold) and Next (navy), same size */
+.btn.gold,.next .arrow{min-height:52px; min-width:176px; padding:0 24px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:600; font-size:.98rem; width:auto; height:auto}
+.btn.gold{background:linear-gradient(180deg,#F0CD82,#D9A845); border:0; color:var(--navy); box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -14px rgba(0,0,0,.55)}
+.btn.gold:hover{background:linear-gradient(180deg,#F6DA9C,#E2B455); color:var(--navy); transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 34px -16px rgba(0,0,0,.6)}
+.btn.gold svg.i{transition:transform .45s ease}
+.btn.gold:hover svg.i{transform:translateX(4px)}
+.next .arrow{background:linear-gradient(180deg,#1C3563,#14284B); border:0; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 24px -14px rgba(20,40,75,.7)}
+.next .arrow svg.i{font-size:1.1rem; transition:transform .45s ease}
+.next a:hover .arrow{background:linear-gradient(180deg,#1C3563,#14284B); color:var(--sun); transform:translateY(-2px)}
+.next a:hover .arrow svg.i{transform:translateX(4px)}
+.way.ph .ic{background:linear-gradient(180deg,#1C3563,#14284B); color:var(--sun)}
+.cta-btns{display:flex; flex-wrap:wrap; gap:12px}
+.btn.call{min-height:52px; min-width:176px; padding:0 24px; border-radius:999px; gap:10px; color:#fff; border:1px solid rgba(240,205,130,.6); background:rgba(255,255,255,.08); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.btn.call svg.i{color:var(--sun); transition:transform .45s ease}
+.btn.call:hover{background:rgba(255,255,255,.16); color:#fff; border-color:#F0CD82; transform:translateY(-2px)}
+.btn.call:hover svg.i{transform:rotate(-12deg) scale(1.1)}
+.cta + footer.ftp{margin-top:24px}
+@media (max-width:520px){ .cta-btns{width:100%} .cta-btns .btn{flex:1 1 100%} }
