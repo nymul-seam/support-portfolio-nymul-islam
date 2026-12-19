@@ -609,3 +609,12 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .next small{font-size:.74rem}
 .btn.gold,.next .arrow{min-height:44px; min-width:160px; padding:0 20px; font-size:.92rem}
 @media (max-width:700px){ .cta .wrap,.next a{min-height:250px} }
+
+/* Home CTA centred like the Next cards; slightly smaller buttons everywhere */
+.cta .wrap{flex-direction:column; justify-content:center; align-items:center; text-align:center}
+.cta .wrap > div{display:grid; justify-items:center}
+.cta p{margin-inline:auto}
+.btn.gold,.next .arrow{min-height:40px; min-width:140px; padding:0 18px; font-size:.88rem; gap:8px}
+.cta .wrap,.next a{min-height:206px}
+.btn.gold,.next .arrow{width:148px; min-width:0}
+@media (max-width:700px){ .cta .wrap,.next a{min-height:250px} }
