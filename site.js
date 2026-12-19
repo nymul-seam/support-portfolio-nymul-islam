@@ -10,24 +10,13 @@
     if (seen || calm) welcome.remove();
     else {
       document.body.style.overflow = 'hidden';
-      const walker = document.getElementById('walker'), line = document.getElementById('valueLine');
-      let raf = 0;
       const close = () => {
         if (welcome.classList.contains('done')) return;
-        cancelAnimationFrame(raf); line.style.clipPath = 'none';
         welcome.classList.add('done'); document.body.style.overflow = '';
         setTimeout(() => welcome.remove(), 2200);
       };
-      // reveal the value line just behind the front wheel as the wheelchair passes
-      const sync = () => {
-        const w = walker.getBoundingClientRect(), t = line.getBoundingClientRect();
-        const x = Math.max(0, Math.min(t.width, w.left + w.width * .7 - t.left));
-        line.style.clipPath = `inset(-20px ${t.width - x}px -20px 0)`;
-        raf = requestAnimationFrame(sync);
-      };
-      raf = requestAnimationFrame(sync);
-      walker.addEventListener('animationend', e => { if (e.animationName === 'cross') setTimeout(close, 2000); });
-      setTimeout(close, 22000);
+      // logo builds, name resolves, then the site opens
+      setTimeout(close, 5600);
       welcome.addEventListener('click', close);
     }
   }
@@ -77,21 +66,3 @@
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 }
 
-// Intro sound: plays if the browser allows, otherwise waits for a tap on "Sound on"
-{
-  const w = document.getElementById('welcome'), a = document.getElementById('introSound'), b = document.getElementById('soundBtn');
-  if (w && a && b) {
-    const t0 = performance.now(); a.volume = .8;
-    const label = b.querySelector('span');
-    const setOn = on => { b.classList.toggle('on', on); b.classList.remove('ask'); label.textContent = on ? 'Sound off' : 'Sound on'; b.setAttribute('aria-label', on ? 'Mute sound' : 'Play sound'); };
-    const start = () => { try { a.currentTime = Math.min(18, (performance.now() - t0) / 1000); } catch (e) {} return a.play(); };
-    start().then(() => setOn(true)).catch(() => b.classList.add('ask'));
-    b.addEventListener('click', e => { e.stopPropagation(); if (a.paused || a.muted) { a.muted = false; start().then(() => setOn(true)).catch(() => {}); } else { a.muted = true; setOn(false); } });
-    new MutationObserver(() => {
-      if (!w.classList.contains('done')) return;
-      const v0 = a.volume, s = performance.now();
-      const fade = () => { const k = Math.min(1, (performance.now() - s) / 1800); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(fade); else a.pause(); };
-      fade();
-    }).observe(w, { attributes: true, attributeFilter: ['class'] });
-  }
-}

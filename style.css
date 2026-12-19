@@ -618,3 +618,5 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .cta .wrap,.next a{min-height:206px}
 .btn.gold,.next .arrow{width:148px; min-width:0}
 @media (max-width:700px){ .cta .wrap,.next a{min-height:250px} }
+/* Intro: logo only (scene 1), no exit fade so the lift reveals the site */
+.welcome .scene1{animation:none}
