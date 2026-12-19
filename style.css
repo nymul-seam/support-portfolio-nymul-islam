@@ -593,3 +593,10 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .next b{font-size:clamp(1.6rem,3vw,2.2rem)}
 .next small{font-size:1rem}
 @media (max-width:700px){ .cta .wrap,.next a{min-height:316px; align-content:center} .next a > span:first-child{width:100%} }
+
+/* Next-page call to action on every page: centred, arrow button in the middle */
+.next a{flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:14px}
+.next a > span:first-child{display:grid; gap:2px; width:auto}
+.next small{text-transform:uppercase; letter-spacing:.16em; font-size:.8rem; font-weight:600; color:var(--terra)}
+.cta .wrap,.next a{min-height:244px}
+@media (max-width:700px){ .cta .wrap,.next a{min-height:316px} .next a > span:first-child{width:auto} }
