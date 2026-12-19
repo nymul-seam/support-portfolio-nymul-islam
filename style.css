@@ -511,7 +511,7 @@ body::before{content:""; position:fixed; inset:0; z-index:60; pointer-events:non
   box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(20,40,75,.22); transition:transform .55s ease,box-shadow .55s ease}
 .next a:hover{transform:translateY(-4px); box-shadow:inset 0 1px 0 #fff,0 26px 48px -26px rgba(20,40,75,.42)}
 .next .arrow{transition:background .55s ease,color .55s ease,border-color .55s ease,transform .55s var(--slow)}
-.next a:hover .arrow{background:var(--sun); border-color:var(--sun); color:var(--navy); transform:rotate(-45deg)}
+.next a:hover .arrow{background:var(--sun); border-color:var(--sun); color:var(--navy); transform:translateX(4px)}
 
 /* 4. Footer: textured photo fading up from the page */
 footer.ftp{position:relative; isolation:isolate; overflow:hidden; margin-top:40px; min-height:clamp(440px,44vw,700px); color:var(--ink); border-top:0;
@@ -559,15 +559,11 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .portrait::before{inset:8% 6% 2%; background:radial-gradient(closest-side,rgba(226,169,63,.16),rgba(244,238,228,.6) 55%,transparent)}
 
 /* Matching action buttons: CTA (gold) and Next (navy), same size */
-.btn.gold,.next .arrow{min-height:52px; min-width:176px; padding:0 24px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:600; font-size:.98rem; width:auto; height:auto}
+.btn.gold{min-height:52px; min-width:176px; padding:0 24px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:600; font-size:.98rem; width:auto; height:auto}
 .btn.gold{background:linear-gradient(180deg,#F0CD82,#D9A845); border:0; color:var(--navy); box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -14px rgba(0,0,0,.55)}
 .btn.gold:hover{background:linear-gradient(180deg,#F6DA9C,#E2B455); color:var(--navy); transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 34px -16px rgba(0,0,0,.6)}
 .btn.gold svg.i{transition:transform .45s ease}
 .btn.gold:hover svg.i{transform:translateX(4px)}
-.next .arrow{background:linear-gradient(180deg,#1C3563,#14284B); border:0; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 24px -14px rgba(20,40,75,.7)}
-.next .arrow svg.i{font-size:1.1rem; transition:transform .45s ease}
-.next a:hover .arrow{background:linear-gradient(180deg,#1C3563,#14284B); color:var(--sun); transform:translateY(-2px)}
-.next a:hover .arrow svg.i{transform:translateX(4px)}
 .way.ph .ic{background:linear-gradient(180deg,#1C3563,#14284B); color:var(--sun)}
 .cta-btns{display:flex; flex-wrap:wrap; gap:12px}
 .btn.call{min-height:52px; min-width:176px; padding:0 24px; border-radius:999px; gap:10px; color:#fff; border:1px solid rgba(240,205,130,.6); background:rgba(255,255,255,.08); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
