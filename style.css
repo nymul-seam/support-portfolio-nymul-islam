@@ -663,3 +663,7 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 /* Hero secondary button: arrow chip like the primary, warm colours */
 .btn.second svg.i{width:28px; height:28px; padding:6px; margin-right:-12px; border-radius:50%; background:#EFE3CC; color:var(--terra); transition:background .45s ease,color .45s ease,transform .45s ease}
 .btn.second:hover svg.i{background:var(--sun); color:var(--navy); transform:translateX(4px)}
+/* Hero buttons: identical size */
+.hero .btns .btn.primary,.hero .btns .btn.second{width:224px;height:54px;min-height:54px;padding:0 14px 0 26px;justify-content:space-between;box-sizing:border-box;border-width:1px;border-style:solid}
+.hero .btns .btn.primary{border-color:transparent}
+.hero .btns .btn svg.i{margin-right:0}
