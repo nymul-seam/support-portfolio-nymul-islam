@@ -581,3 +581,15 @@ footer.ftp::after{content:""; position:absolute; inset:0; z-index:-1; pointer-ev
 .next a:hover .arrow{background:linear-gradient(180deg,#1C3563,#14284B); border:0; color:var(--sun); transform:translateY(-2px)}
 .next a:hover .arrow svg.i{transform:translateX(4px)}
 @media (max-width:520px){ .next a{flex-wrap:wrap; row-gap:16px} }
+
+/* Quote mark: opening direction */
+.quote > svg.i{transform:scale(-1,-1)}
+
+/* Home ending: CTA panel and Next card share one size; colours differ */
+.cta{padding-block:clamp(24px,4vw,40px) 0}
+.cta .wrap,.next a{box-sizing:border-box; max-width:min(1080px,calc(100% - 40px)); margin-inline:auto; min-height:196px; padding:clamp(28px,4vw,44px) clamp(24px,4vw,48px); border-radius:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 24px}
+.next .wrap{max-width:none; padding-inline:0}
+.next{padding-block:20px 8px}
+.next b{font-size:clamp(1.6rem,3vw,2.2rem)}
+.next small{font-size:1rem}
+@media (max-width:700px){ .cta .wrap,.next a{min-height:316px; align-content:center} .next a > span:first-child{width:100%} }
